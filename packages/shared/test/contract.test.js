@@ -40,3 +40,30 @@ test('createProjectSchema chuẩn hóa key viết hoa, updateProjectSchema khôn
   assert.ok(!shared.createProjectSchema.safeParse({ name: 'X', key: 'TOOLONG' }).success);
   assert.ok(!('key' in shared.updateProjectSchema.parse({ key: 'NEW', name: 'Y' })));
 });
+
+test('workspace: 3 role, chỉ OWNER quản lý được, VIEWER không sửa được', () => {
+  assert.deepStrictEqual(shared.WORKSPACE_ROLE_IDS, ['OWNER', 'MEMBER', 'VIEWER']);
+  assert.ok(shared.WORKSPACE_ROLE_BY_ID.OWNER.canManage);
+  assert.ok(!shared.WORKSPACE_ROLE_BY_ID.MEMBER.canManage);
+  assert.ok(!shared.WORKSPACE_ROLE_BY_ID.VIEWER.canEdit);
+  assert.strictEqual(shared.WORKSPACE_HEADER, 'x-workspace-id');
+});
+
+test('inviteMemberSchema chuẩn hóa email, mặc định MEMBER, không cho mời OWNER', () => {
+  const r = shared.inviteMemberSchema.parse({ email: ' Bob@X.COM ' });
+  assert.deepStrictEqual(r, { email: 'bob@x.com', role: 'MEMBER' });
+  assert.ok(!shared.inviteMemberSchema.safeParse({ email: 'b@x.com', role: 'OWNER' }).success);
+  assert.ok(!shared.updateMemberRoleSchema.safeParse({ role: 'OWNER' }).success);
+  assert.ok(shared.updateMemberRoleSchema.safeParse({ role: 'VIEWER' }).success);
+});
+
+test('createWorkspaceSchema yêu cầu tên không rỗng', () => {
+  assert.strictEqual(shared.createWorkspaceSchema.parse({ name: '  Team A ' }).name, 'Team A');
+  assert.ok(!shared.createWorkspaceSchema.safeParse({ name: '   ' }).success);
+});
+
+test('activity: có đủ action cho issue và thành viên', () => {
+  for (const a of ['created', 'updated', 'moved', 'deleted', 'member_added']) {
+    assert.ok(shared.ACTIVITY_ACTIONS.includes(a));
+  }
+});
