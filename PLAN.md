@@ -27,6 +27,9 @@ Sinh viên hoặc nhóm nhỏ cần theo dõi công việc (issue) trong các d�
 ### Không làm
 Inbox, cycles, initiatives, reviews, AI agent, settings nâng cao, insights, timeline, đa tổ chức.
 
+> **Cập nhật (đợt mở rộng 4 tuần):** workspace nhiều thành viên, view Timeline và Inbox được đưa vào phạm vi. Chi tiết: [docs/EXPANSION_PLAN.md](docs/EXPANSION_PLAN.md).
+> Vẫn không làm: cycles, initiatives, reviews, AI agent, insights/dashboard, đa tổ chức (nhiều công ty).
+
 **Kết quả:** danh sách chức năng và user stories.
 
 ---
